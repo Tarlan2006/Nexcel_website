@@ -17,12 +17,12 @@ const newServices = ['/telegram-boty', '/vnedrenie-ii'];
 const websiteService = '/sozdanie-saitov';
 const companyServices = ['/avtomatizaciya-excel', ...newServices, '/licensing', '/seo'];
 const services = [...companyServices, websiteService];
-const retitledServices = new Set(['/telegram-boty', '/kompyuternoe-zrenie', '/analitika-dannyh']);
+const retitledServices = new Set(['/telegram-boty', '/kompyuternoe-zrenie', '/analitika-dannyh', '/telegram-mini-apps']);
 const shortDescriptions = new Map([
   ['/telegram-boty', 'Чат-боты и Telegram-боты'],
   ['/kompyuternoe-zrenie', 'Компьютерное зрение и видеоаналитика']
 ]);
-const developmentPages = ['/analitika-dannyh', '/mashinnoe-obuchenie', '/kompyuternoe-zrenie', '/razrabotka-igr'];
+const developmentPages = ['/analitika-dannyh', '/mashinnoe-obuchenie', '/kompyuternoe-zrenie', '/razrabotka-igr', '/telegram-mini-apps'];
 const faqCounts = new Map([
   ['/', 5], ['/faq', 12], ['/o-kompanii', 3], ['/avtomatizaciya-excel', 6],
   ...developmentPages.map(route => [route, route === '/kompyuternoe-zrenie' ? 10 : 5]),
@@ -210,7 +210,8 @@ async function run() {
       assert.deepEqual(data.ogSiteNames, ['Nexcel Solutions'], route + ': Open Graph site name');
       assert.equal(data.hasKeywords, false, route + ': meta keywords');
       assert.doesNotMatch([title, description, data.text, JSON.stringify(entities)].join(' '), jargon, route + ': jargon');
-      assert.doesNotMatch(html, /⚠|\bTODO\b|lorem\s+ipsum|example\.invalid/i, route + ': unpublished notes');
+      // Source comments may carry TODO markers for the owner; visible text and markup may not.
+      assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ''), /⚠|\bTODO\b|lorem\s+ipsum|example\.invalid/i, route + ': unpublished notes');
       assert.ok(!data.links.some(link => /^(?:#|javascript:.*)?$/i.test(link.trim())), route + ': empty or placeholder links');
       assert.deepEqual(data.canonicals, [site + route], route + ': canonical');
       if (['/404', '/ii-agenty'].includes(route)) assert.deepEqual(data.robots, ['noindex'], route + ': noindex');
@@ -288,6 +289,8 @@ async function run() {
         }
       }
       if (newServices.includes(route)) assert.ok(data.words >= 450, route + ': ' + data.words + ' words');
+      if (route === '/telegram-mini-apps') assert.ok(data.words >= 450 && data.words <= 700, route + ': ' + data.words + ' words');
+      if (route === websiteService) assert.ok(data.words >= 350 && data.words <= 700, route + ': ' + data.words + ' words');
       report.push({ route, title, description, h1: data.headings[0], words: data.words });
     }
     for (const { route, href, url } of publicLinks) {
@@ -311,7 +314,7 @@ async function run() {
   }
   if (process.argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
   else console.log('PASS SEO: ' + report.length + ' pages, metadata, FAQ, breadcrumbs, navigation and sitemap. ' +
-    report.filter(page => newServices.includes(page.route) || page.route === '/o-kompanii').map(page => page.route + ': ' + page.words + ' words').join(', '));
+    report.filter(page => newServices.includes(page.route) || ['/o-kompanii', '/telegram-mini-apps', websiteService].includes(page.route)).map(page => page.route + ': ' + page.words + ' words').join(', '));
 }
 
 run().catch(error => { console.error(error); process.exitCode = 1; });

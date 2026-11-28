@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const output = path.resolve(root, 'dist');
-const files = ['index.html', 'bitrix24.html', 'veeam.html', 'licensing.html', 'avtomatizaciya-excel.html', 'telegram-boty.html', 'vnedrenie-ii.html', 'sozdanie-saitov.html', 'seo.html', 'analitika-dannyh.html', 'ii-agenty.html', 'mashinnoe-obuchenie.html', 'kompyuternoe-zrenie.html', 'razrabotka-igr.html', 'free.html', 'faq.html', 'o-kompanii.html', 'privacy.html', '404.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', '_headers', '_redirects', 'shared/nav.json'];
+const files = ['index.html', 'bitrix24.html', 'veeam.html', 'licensing.html', 'avtomatizaciya-excel.html', 'telegram-boty.html', 'vnedrenie-ii.html', 'sozdanie-saitov.html', 'telegram-mini-apps.html', 'seo.html', 'analitika-dannyh.html', 'ii-agenty.html', 'mashinnoe-obuchenie.html', 'kompyuternoe-zrenie.html', 'razrabotka-igr.html', 'free.html', 'faq.html', 'o-kompanii.html', 'privacy.html', '404.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', '_headers', '_redirects', 'shared/nav.json'];
 
 // Validate both the output location and inputs before replacing generated files.
 if (path.dirname(output) !== root || path.basename(output) !== 'dist') throw new Error('Invalid build directory');
@@ -57,6 +57,12 @@ if (process.argv.includes('--inline-partials')) {
 
 // Vendor cards and the marquee are generated from content/vendors.json into the source pages.
 require('./lib/vendors.cjs').syncSources();
+
+// Every published page must also be whitelisted for deployment, or Cloudflare would not serve it.
+const assetsIgnore = fs.readFileSync(path.join(root, '.assetsignore'), 'utf8');
+for (const file of files.filter(name => name.endsWith('.html'))) {
+  if (!assetsIgnore.split(/\r?\n/).includes('!/' + file)) throw new Error(file + ' is missing from .assetsignore');
+}
 
 const publicFiles = new Set([...files, '.assetsignore']);
 function collectAssets(relative) {

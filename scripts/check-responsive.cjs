@@ -97,7 +97,7 @@ async function checkAddressStates(page, width) {
   const results = [];
   const failures = [];
   const widths = [320, 360, 375, 390, 768, 1000, 1024, 1150, 1280, 1440, 1536, 1920];
-  const coreRoutes = ['/', '/bitrix24', '/veeam', '/licensing', '/avtomatizaciya-excel', '/telegram-boty', '/vnedrenie-ii', '/sozdanie-saitov', '/seo', '/analitika-dannyh', '/ii-agenty', '/mashinnoe-obuchenie', '/kompyuternoe-zrenie', '/razrabotka-igr', '/free', '/faq', '/o-kompanii'];
+  const coreRoutes = ['/', '/bitrix24', '/veeam', '/licensing', '/avtomatizaciya-excel', '/telegram-boty', '/vnedrenie-ii', '/sozdanie-saitov', '/telegram-mini-apps', '/seo', '/analitika-dannyh', '/ii-agenty', '/mashinnoe-obuchenie', '/kompyuternoe-zrenie', '/razrabotka-igr', '/free', '/faq', '/o-kompanii'];
   const articleWidths = [320, 390, 768, 1024, 1440];
   try {
     for (const width of widths) {

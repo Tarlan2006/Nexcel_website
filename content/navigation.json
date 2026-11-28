@@ -245,6 +245,14 @@
           "href": "https://nexcel.kz/sozdanie-saitov"
         },
         {
+          "id": "telegram-mini-apps",
+          "label": {
+            "ru": "Telegram Mini Apps",
+            "kk": ""
+          },
+          "href": "https://nexcel.kz/telegram-mini-apps"
+        },
+        {
           "id": "seo",
           "label": {
             "ru": "GEO-аудит и продвижение",

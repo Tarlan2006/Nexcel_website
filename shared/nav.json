@@ -30,6 +30,13 @@
     },
     {
       "label": {
+        "ru": "Telegram Mini Apps",
+        "kk": ""
+      },
+      "href": "https://nexcel.kz/telegram-mini-apps"
+    },
+    {
+      "label": {
         "ru": "GEO-аудит и продвижение",
         "kk": ""
       },
@@ -158,6 +165,13 @@
         },
         {
           "label": {
+            "ru": "Telegram Mini Apps",
+            "kk": ""
+          },
+          "href": "https://nexcel.kz/telegram-mini-apps"
+        },
+        {
+          "label": {
             "ru": "GEO-аудит и продвижение",
             "kk": ""
           },
@@ -273,6 +287,13 @@
               "kk": ""
             },
             "href": "https://nexcel.kz/sozdanie-saitov"
+          },
+          {
+            "label": {
+              "ru": "Telegram Mini Apps",
+              "kk": ""
+            },
+            "href": "https://nexcel.kz/telegram-mini-apps"
           },
           {
             "label": {

@@ -15,6 +15,7 @@ const serviceTitles = new Map([
   ['telegram-boty', 'Чат-боты и Telegram-боты'],
   ['vnedrenie-ii', 'Внедрение ИИ в бизнес'],
   ['sozdanie-saitov', 'Создание сайтов'],
+  ['telegram-mini-apps', 'Telegram Mini Apps'],
   ['seo', 'GEO-аудит и продвижение сайтов']
 ]);
 
