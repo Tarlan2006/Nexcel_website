@@ -136,6 +136,19 @@ async function run() {
   assert.equal((await request('/', { method: 'POST' })).status, 405);
   checks += 2;
   if (cloudflare) {
+    // Worker endpoints (run_worker_first for /threads/*): a plain callback page, signed requests only, static fallback.
+    const callback = await request('/threads/callback?code=check');
+    assert.equal(callback.status, 200);
+    assert.match(callback.headers.get('content-type'), /^text\/html/);
+    assert.match(callback.headers.get('x-robots-tag'), /noindex/);
+    assert.equal(callback.headers.get('referrer-policy'), 'no-referrer');
+    assert.doesNotMatch(await callback.text(), /check/);
+    for (const route of ['/threads/uninstall', '/threads/delete']) {
+      assert.equal((await request(route, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'signed_request=bad.signature' })).status, 400, route + ': bad signature');
+      assert.equal((await request(route)).status, 405, route + ': GET not allowed');
+    }
+    assert.equal((await request('/threads/unknown')).status, 404, 'unknown /threads path falls back to static 404');
+    checks += 6;
     // Verify the generated news listing and articles served by Cloudflare.
     const newsFiles = ['news.html', ...(await fs.readdir(path.join(root, 'dist', 'news'))).filter(file => file.endsWith('.html')).map(file => `news/${file}`)];
     for (const file of newsFiles) {
@@ -147,7 +160,8 @@ async function run() {
       assert.equal(html, await fs.readFile(path.join(root, 'dist', file), 'utf8'), `${route}: body`);
       assert.match(html, /<html lang="ru"/);
       assert.ok(html.includes(`href="https://nexcel.kz${route}"`), `${route}: canonical`);
-      assert.doesNotMatch(html, /(?:href|src)="[^"\n]*\.html(?:[?#"][^\n]*)?/);
+      // Only our own links must be extensionless; external pages (for example zoho.com/.../pricing.html) may end in .html.
+      assert.doesNotMatch(html, /(?:href|src)="(?:\/(?!\/)|https:\/\/nexcel\.kz\/)[^"\n]*\.html(?:[?#"][^\n]*)?/);
       const ogImage = html.match(/<meta property="og:image" content="https:\/\/nexcel\.kz([^"\n]+)"/);
       assert.ok(ogImage, `${route}: og:image`);
       const metadata = await require('sharp')(path.join(root, 'dist', ogImage[1].slice(1))).metadata();
