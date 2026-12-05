@@ -116,7 +116,7 @@ async function run() {
 
   const articles = (await fs.readdir(path.join(root, 'dist', 'news')))
     .filter(file => file.endsWith('.html')).map(file => '/news/' + file.slice(0, -5));
-  const routes = ['/', '/bitrix24', '/veeam', ...serviceFaqCounts.keys(), '/ii-agenty', '/free', '/faq', '/o-kompanii', '/privacy', '/news', ...articles];
+  const routes = ['/', '/bitrix24', '/veeam', ...serviceFaqCounts.keys(), '/ii-agenty', '/free', '/faq', '/o-kompanii', '/privacy', '/data-deletion', '/news', ...articles];
   const browser = await chromium.launch({
     headless: true,
     ...(process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {})

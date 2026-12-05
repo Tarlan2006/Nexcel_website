@@ -12,7 +12,7 @@ const pages = new Map([
   ['/mashinnoe-obuchenie', 'mashinnoe-obuchenie.html'],
   ['/kompyuternoe-zrenie', 'kompyuternoe-zrenie.html'],
   ['/razrabotka-igr', 'razrabotka-igr.html'],
-  ['/free', 'free.html'], ['/faq', 'faq.html'], ['/o-kompanii', 'o-kompanii.html'], ['/privacy', 'privacy.html']
+  ['/free', 'free.html'], ['/faq', 'faq.html'], ['/o-kompanii', 'o-kompanii.html'], ['/privacy', 'privacy.html'], ['/data-deletion', 'data-deletion.html']
 ]);
 const publicFiles = new Set(['favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'partials/header.html', 'partials/footer.html', 'shared/nav.json']);
 const redirects = new Map(require('node:fs').readFileSync(path.join(root, '_redirects'), 'utf8').split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#')).map(line => {
