@@ -181,8 +181,8 @@ body { padding-bottom: var(--cookie-notice-height, 0px); }
   animation: clients-scroll 40s linear infinite;
   will-change: transform;
 }
-/* Eight logos per group: 40s keeps the scroll speed close to the earlier six-logo, 30s loop. */
-.partner-marquee-track { animation-duration: 40s; }
+/* Nine logos per group: 44s keeps the scroll speed near the earlier six-logo, 30s loop (about 45-55px/s). */
+.partner-marquee-track { animation-duration: 44s; }
 .clients-group, .partner-marquee-group {
   display: flex;
   flex-shrink: 0;
